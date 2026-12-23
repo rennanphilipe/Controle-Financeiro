@@ -8,7 +8,7 @@ const pool = require ('./config/db');
 // funcao para testar a conexao com o banco de dados
 //async nao bloqueie o fluxo do programa
 async function testarconexao() {
-//const significa
+
 try {
     const conexaobanco = await pool.query('SELECT NOW()');
     console.log(conexaobanco.rows);

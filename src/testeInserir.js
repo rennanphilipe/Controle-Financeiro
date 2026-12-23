@@ -15,3 +15,7 @@ async function testeinserir() {
 }
 
 testeinserir();
+
+//const sql envia o comando sql para o banco de dados
+//const valores envia os valores para o banco de dados
+//const resultado recebe o resultado do comando sql
