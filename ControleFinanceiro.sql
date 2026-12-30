@@ -3,7 +3,8 @@ CREATE TYPE "tipo_movimentacao" AS ENUM (
   'Debito',
   'Credito',
   'Dinheiro',
-  'Reserva'
+  'Reserva',
+  'Transferencia'
 );
 
 CREATE TABLE "conta" (
@@ -36,3 +37,5 @@ CREATE UNIQUE INDEX ON "categoria" ("nome_categoria");
 ALTER TABLE "movimentacao" ADD FOREIGN KEY ("id_conta") REFERENCES "conta" ("id_conta") DEFERRABLE INITIALLY IMMEDIATE;
 
 ALTER TABLE "movimentacao" ADD FOREIGN KEY ("id_categoria") REFERENCES "categoria" ("id_categoria") DEFERRABLE INITIALLY IMMEDIATE;
+
+

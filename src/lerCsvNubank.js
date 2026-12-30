@@ -28,8 +28,10 @@ return `${ano}-${mes}-${dia}`;
 function converterTipo(string) {
   if (string.includes('Pix')) {
     return 'Pix';
-  } else if (string.includes('Débito')) {
+  } else if (string.includes('débito')) {
     return 'Debito';
+  } else if (string.includes('Transferência')) {
+    return 'Transferencia';
   } 
   return null;
 }
@@ -41,7 +43,7 @@ async function importar() {
   const tipo = converterTipo(linha['Descrição']);
 
   if (tipo === null) {
-    console.log('Linha pulada');
+    console.log('Linha pulada:', linha['Descrição'].split(' - ')[0]);
     continue;
   }
   // grava no banco de dados cada linha do extrato 
@@ -54,11 +56,18 @@ async function importar() {
     linha['Valor'], 
     converterData(linha.Data) 
   ];
-  await pool.query(sql, valores);
-  console.log('linha gravada');
+
+
+  // mostra se a linha foi inserida ou se já existia no banco
+const resultado = await pool.query(sql, valores);
+if (resultado.rowCount === 1) {
+  console.log(`Linha inserida com sucesso.`);
+} else {
+  console.log(`Linha já existe no banco.`);
+}
 }
 await pool.end();
 }
-
 importar();
 
+ 
