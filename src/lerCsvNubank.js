@@ -33,6 +33,17 @@ function converterTipo(string) {
   return null;
 }
 
-console.log(converterTipo('Transferência enviada pelo Pix - Teste'));
-console.log(converterTipo('Compra no Débito - Teste'));
-console.log(converterTipo('Pagamento de Fatura'));
+//Analisa cada linha do extrato
+for (const linha of linhas) {
+  const tipo = converterTipo(linha['Descrição']);
+
+  if (tipo === null) {
+    console.log('Linha pulada');
+    continue;
+  }
+
+  console.log(converterData(linha.Data));
+  console.log(tipo);
+}
+
+
