@@ -16,3 +16,23 @@ console.log(linhas.length);
 //ver nome dos campos
 console.log(Object.keys(linhas[0]));
 
+//converte data do formato brasileiro para o americano
+function converterData(data) {
+const partes = data.split('/'); 
+const [dia, mes, ano] = partes;
+return `${ano}-${mes}-${dia}`;
+}
+
+//identifica o tipo de transação
+function converterTipo(string) {
+  if (string.includes('Pix')) {
+    return 'Pix';
+  } else if (string.includes('Débito')) {
+    return 'Débito';
+  } 
+  return null;
+}
+
+console.log(converterTipo('Transferência enviada pelo Pix - Teste'));
+console.log(converterTipo('Compra no Débito - Teste'));
+console.log(converterTipo('Pagamento de Fatura'));
