@@ -4,6 +4,7 @@
 const {parse} = require('csv-parse/sync');  // usar para separar as linhas e colunas
 const fs = require('fs');
 const texto = fs.readFileSync(process.argv[2], 'utf8');
+const pool = require('./config/db');
 
 //transforma o texto em lista
 const linhas = parse(texto, {
@@ -28,22 +29,36 @@ function converterTipo(string) {
   if (string.includes('Pix')) {
     return 'Pix';
   } else if (string.includes('Débito')) {
-    return 'Débito';
+    return 'Debito';
   } 
   return null;
 }
 
-//Analisa cada linha do extrato
-for (const linha of linhas) {
+
+// importar faz um loop nas linhas do extrato e imprime a data e o tipo de transação
+async function importar() {
+  for (const linha of linhas) {
   const tipo = converterTipo(linha['Descrição']);
 
   if (tipo === null) {
     console.log('Linha pulada');
     continue;
   }
-
-  console.log(converterData(linha.Data));
-  console.log(tipo);
+  // grava no banco de dados cada linha do extrato 
+  const sql = 'INSERT INTO movimentacao (id_conta, id_codigomovimentacao, tipo_movimentacao, descricao_movimentacao, valor_movimentacao, data_movimentacao) VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT DO NOTHING';
+  const valores = [
+    1, 
+    linha.Identificador,
+    tipo, 
+    linha['Descrição'],
+    linha['Valor'], 
+    converterData(linha.Data) 
+  ];
+  await pool.query(sql, valores);
+  console.log('linha gravada');
+}
+await pool.end();
 }
 
+importar();
 
